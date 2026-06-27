@@ -1,69 +1,104 @@
-# 🎬 AnimEd – AI-Powered Personalized Learning Platform
+# 🎓 AnimEd
 
-AnimEd is an AI-powered personalized learning platform that transforms PDFs, lecture notes, and topic prompts into animated educational videos with contextual AI-powered doubt resolution. The platform uses an asynchronous architecture to generate educational content, enabling users to learn through automatically created animations while interacting with an AI tutor.
+**AnimEd** is an AI-powered personalized learning platform that transforms PDFs, lecture notes, and topic prompts into animated educational videos with an AI tutor for contextual doubt resolution.
 
----
-
-## 🚀 Features
-
-* 📄 Generate animated educational videos from PDFs, lecture notes, and topic prompts
-* 🤖 AI-powered contextual doubt resolution using Retrieval-Augmented Generation (RAG)
-* ⚡ Asynchronous video generation pipeline using BullMQ
-* 🎙️ Automated script generation, voice synthesis, and animation rendering
-* 📊 Real-time generation progress tracking
-* 🐳 Containerized Python rendering pipeline for independent scaling
+The platform combines Large Language Models, asynchronous distributed processing, Retrieval-Augmented Generation (RAG), and programmatic animation generation to deliver an interactive learning experience.
 
 ---
 
-## Tech Stack
+# 🚀 Features
 
-| Category       | Technologies                     |
-| -------------- | -------------------------------- |
-| Frontend       | React.js, Tailwind CSS           |
-| Backend        | Node.js, Express.js              |
-| Queue          | BullMQ (Redis)                   |
-| Worker         | Python, Manim                    |
-| Database       | Supabase (PostgreSQL + pgvector) |
-| AI             | OpenAI GPT-4o                    |
-| Infrastructure | Docker, Docker Compose           |
-
----
-
-| Component | Repository |
-|-----------|------------|
-| Frontend | [AnimEd-Frontend](https://github.com/Sanskar0820/AnimEd-Frontend) |
-| Backend API | [AnimEd-Server](https://github.com/AnujKshatriya/AnimEd-Server) |
-| Python Worker | [AnimEd-Worker](https://github.com/AnujKshatriya/AnimEd-Worker) |
+* 📚 Generate educational videos from topics or uploaded notes
+* 🎬 AI-generated animations using Manim
+* 🤖 Context-aware AI Tutor powered by RAG
+* ⚡ Asynchronous video generation using BullMQ
+* 🎧 Automatic narration generation and synchronization
+* 📊 Real-time generation status tracking
+* 💰 Token-based credit system
+* ⭐ Feedback collection and analytics
 
 ---
 
-## 🔄 System Workflow
+# 🏗 High-Level Architecture
 
-```text
-User Upload
-      │
-      ▼
-Backend API (Node.js + Express)
-      │
-      ▼
-BullMQ Queue
-      │
-      ▼
-Python Rendering Worker
-      │
- ┌────┴───────────────────────┐
- │                            │
- ▼                            ▼
-Script Generation      Voice Synthesis
- │                            │
- └────────────┬───────────────┘
-              ▼
-      Animation Rendering
-              ▼
-      Final Video Generated
-              ▼
-      Progress Updates to User
+```mermaid
+graph TD
+
+User[Frontend]
+
+User --> API[AnimEd Server]
+
+API --> Queue[BullMQ + Redis]
+
+Queue --> Worker[AnimEd Worker]
+
+Worker --> AI[LLMs + Manim]
+
+Worker --> Storage[Supabase Storage]
+
+API --> DB[(Supabase PostgreSQL)]
+
+API --> Tutor[RAG Pipeline]
 ```
+
+---
+
+# 📂 Project Structure
+
+| Repository          | Description                                                                     |
+| ------------------- | ------------------------------------------------------------------------------- |
+| **AnimEd**          | Project overview and architecture                                               |
+| **AnimEd-Server**   | Backend APIs, RAG pipeline, authentication, token management and orchestration  |
+| **AnimEd-Worker**   | Distributed background worker responsible for AI video generation and rendering |
+| **AnimEd-Frontend** | React-based web application for learners                                        |
+
+---
+
+# 🔗 Repository Links
+
+### 📦 Main Repository
+
+https://github.com/AnujKshatriya/AnimEd
+
+### 🖥 Backend Server
+
+https://github.com/AnujKshatriya/AnimEd-Server
+
+### ⚙️ Background Worker
+
+https://github.com/AnujKshatriya/AnimEd-Worker
+
+### 🌐 Frontend
+
+https://github.com/Sanskar0820/AnimEd-Frontend
+
+---
+
+# ⚙️ Technology Stack
+
+| Layer            | Technologies                    |
+| ---------------- | ------------------------------- |
+| Frontend         | React.js                        |
+| Backend          | Node.js, Express.js             |
+| Database         | PostgreSQL (Supabase), pgvector |
+| Queue            | BullMQ, Redis                   |
+| AI               | OpenAI, Groq                    |
+| Embeddings       | Sentence Transformers, Xenova   |
+| Video Rendering  | Python, Manim                   |
+| Media Processing | FFmpeg, gTTS                    |
+| Deployment       | Docker                          |
+
+---
+
+# 📖 Documentation
+
+Each repository contains its own detailed documentation:
+
+* **AnimEd-Server** — Backend architecture, RAG pipeline and API orchestration.
+* **AnimEd-Worker** — Distributed processing pipeline, rendering workflow and Docker architecture.
+* **AnimEd-Frontend** — User interface, authentication flow and client-side architecture.
+
+---
 
 ## 🏆 Recognition
 
